@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="rutaflow_productos.Inicio">
+        <div class="o_action h-100 overflow-auto">
+            <div class="container py-5">
+                <h1 class="mb-4">Rutaflow</h1>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4" t-foreach="modulos" t-as="m" t-key="m.nombre">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <i t-attf-class="fa {{m.icono}} fa-3x mb-3 text-primary"/>
+                                <h3><t t-esc="m.nombre"/></h3>
+                                <p class="text-muted"><t t-esc="m.texto"/></p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button t-foreach="m.botones" t-as="b" t-key="b[1]" type="button"
+                                            class="btn btn-primary" t-on-click="() => this.abrir(b[1])">
+                                        <t t-esc="b[0]"/>
+                                    </button>
+                                    <span t-if="!m.botones.length" class="badge text-bg-secondary">Próximamente</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
