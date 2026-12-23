@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Formulario de contacto: dejar solo Nombre, Teléfono y Dirección -->
+    <record id="view_partner_form_rutaflow" model="ir.ui.view">
+        <field name="name">res.partner.form.rutaflow</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Quitar el selector Persona / Empresa (solo se crean personas) -->
+            <field name="company_type" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- Correo electrónico: ocultar el bloque completo (ícono + campo) -->
+            <xpath expr="//div[field[@name='email']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Empresa: vínculo a compañía y nombre de empresa escrito a mano.
+                 Están en la columna izquierda (que se conserva por la dirección). -->
+            <field name="parent_id" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="company_name" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+
+            <!-- Columna derecha completa: Puesto de trabajo, Número de Identificación
+                 (RUT/VAT, incluida la etiqueta y el selector de tipo que agrega la
+                 localización l10n_latam), Sitio web y Etiquetas. -->
+            <xpath expr="//group[field[@name='website']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Pestaña "Ventas y compras" -->
+            <xpath expr="//page[@name='sales_purchases']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Pestaña "Facturación" (la añade el módulo account; dos variantes) -->
+            <xpath expr="//page[@name='accounting']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='accounting_disabled']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <!-- Pestaña "Notas" -->
+            <xpath expr="//page[@name='internal_notes']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
