@@ -22,7 +22,9 @@ export class RutaflowInicio extends Component {
                 ["Salidas", "stock.action_picking_tree_outgoing"],
                 ["Movimientos", "stock.stock_move_line_action"],
             ] },
-            { nombre: "Ventas", icono: "fa-shopping-cart", texto: "Pedidos y ventas", botones: [] },
+            { nombre: "Ventas", icono: "fa-shopping-cart", texto: "Pedidos y ventas", botones: [
+                ["Punto de venta", "point_of_sale.action_pos_config_kanban"],
+            ] },
             { nombre: "Zonas de reparto", icono: "fa-map-marker", texto: "Organización de repartos", botones: [] },
         ];
     }
