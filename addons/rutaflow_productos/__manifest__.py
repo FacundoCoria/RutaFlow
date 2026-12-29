@@ -1,7 +1,7 @@
 {
     "name": "Rutaflow - Productos simples",
     "version": "19.0.1.3.0",
-    "depends": ["stock", "sale_management"],
+    "depends": ["stock", "sale_management", "rutaflow_contactos"],
     "data": ["data/secuencia.xml", "views/productos.xml"],
     "assets": {
         "web.assets_backend": [

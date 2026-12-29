@@ -10,7 +10,9 @@ export class RutaflowInicio extends Component {
     setup() {
         this.action = useService("action");
         this.modulos = [
-            { nombre: "Clientes", icono: "fa-users", texto: "Gestión de clientes", botones: [] },
+            { nombre: "Clientes", icono: "fa-users", texto: "Gestión de clientes", botones: [
+                ["Ver clientes", "contacts.action_contacts"],
+            ] },
             { nombre: "Productos", icono: "fa-cube", texto: "Catálogo y precios", botones: [
                 ["Ver productos", "rutaflow_productos.producto_action"],
             ] },
