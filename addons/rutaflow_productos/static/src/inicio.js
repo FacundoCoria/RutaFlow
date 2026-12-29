@@ -1,5 +1,6 @@
 /** @odoo-module **/
-import { Component } from "@odoo/owl";
+import { user } from "@web/core/user";
+import { Component, onWillStart } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 
@@ -9,6 +10,11 @@ export class RutaflowInicio extends Component {
 
     setup() {
         this.action = useService("action");
+        onWillStart(async () => {
+            if (!(await user.hasGroup("rutaflow_productos.group_admin"))) {
+                this.modulos = this.modulos.filter((m) => !["Productos", "Ventas"].includes(m.nombre));
+            }
+        });
         this.modulos = [
             { nombre: "Clientes", icono: "fa-users", texto: "Gestión de clientes", botones: [
                 ["Ver clientes", "contacts.action_contacts"],

@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+zona_admin,zona admin,model_rutaflow_zona,rutaflow_productos.group_admin,1,1,1,1
+zona_rep,zona repartidor,model_rutaflow_zona,rutaflow_productos.group_repartidor,1,0,0,0
+zona_interno,zona interno,model_rutaflow_zona,base.group_user,1,0,0,0
+ruta_admin,ruta admin,model_rutaflow_jornada,rutaflow_productos.group_admin,1,1,1,1
+ruta_rep,ruta repartidor,model_rutaflow_jornada,rutaflow_productos.group_repartidor,1,0,0,0

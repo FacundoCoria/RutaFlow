@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="jornada_list" model="ir.ui.view"><field name="name">jornada_list</field><field name="model">rutaflow.jornada</field><field name="arch" type="xml"><list><field name="dia"/><field name="repartidor_id"/><field name="zona_ids" widget="many2many_tags"/><button name="action_mapa" type="object" string="Ver mapa" icon="fa-map-marker" class="btn-primary"/></list></field></record>
+<record id="jornada_form" model="ir.ui.view"><field name="name">jornada_form</field><field name="model">rutaflow.jornada</field><field name="arch" type="xml"><form><header><button name="action_mapa" type="object" string="Ver mapa" icon="fa-map-marker" class="btn-primary"/></header><sheet><group><field name="dia"/><field name="repartidor_id" options="{'no_create': True}"/></group><separator string="Zonas"/><field name="zona_ids" widget="many2many_checkboxes"/></sheet></form></field></record>
+<record id="jornada_search" model="ir.ui.view"><field name="name">jornada_search</field><field name="model">rutaflow.jornada</field><field name="arch" type="xml"><search><field name="repartidor_id"/><field name="zona_ids"/><filter name="por_dia" string="Por día" context="{'group_by': 'dia'}"/><filter name="por_rep" string="Por repartidor" context="{'group_by': 'repartidor_id'}"/></search></field></record>
+<record id="zona_list" model="ir.ui.view"><field name="name">zona_list</field><field name="model">rutaflow.zona</field><field name="arch" type="xml"><list editable="bottom"><field name="name"/></list></field></record>
+<record id="cliente_form" model="ir.ui.view"><field name="name">rutaflow.cliente.zona</field><field name="model">res.partner</field><field name="inherit_id" ref="base.view_partner_form"/><field name="arch" type="xml"><xpath expr="//group[field[@name='website']]" position="before"><group><field name="zona_id"/><field name="orden_reparto"/></group></xpath></field></record>
+<record id="zona_action" model="ir.actions.act_window"><field name="name">Zonas</field><field name="res_model">rutaflow.zona</field><field name="view_mode">list</field></record>
+<record id="ruta_action" model="ir.actions.act_window"><field name="name">Rutas</field><field name="res_model">rutaflow.jornada</field><field name="view_mode">list,form</field><field name="context">{'search_default_por_dia': 1}</field></record>
+<menuitem id="menu_clientes" name="Clientes" parent="rutaflow_productos.menu_rutaflow" action="contacts.action_contacts"/>
+<menuitem id="menu_rutas" name="Rutas y mapa" parent="rutaflow_productos.menu_rutaflow" action="ruta_action"/>
+<menuitem id="menu_zonas" name="Zonas" parent="rutaflow_productos.menu_rutaflow" action="zona_action" groups="rutaflow_productos.group_admin"/>
+</odoo>
