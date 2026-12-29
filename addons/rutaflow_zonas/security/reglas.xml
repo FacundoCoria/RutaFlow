@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="regla_ruta_rep" model="ir.rule">
+        <field name="name">Repartidor: solo sus rutas</field>
+        <field name="model_id" ref="model_rutaflow_jornada"/>
+        <field name="domain_force">[('repartidor_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('rutaflow_productos.group_repartidor'))]"/>
+    </record>
+    <record id="regla_ruta_admin" model="ir.rule">
+        <field name="name">Administrador: todas las rutas</field>
+        <field name="model_id" ref="model_rutaflow_jornada"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('rutaflow_productos.group_admin'))]"/>
+    </record>
+</odoo>

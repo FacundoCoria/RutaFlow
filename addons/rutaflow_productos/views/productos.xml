@@ -100,7 +100,7 @@
         <field name="tag">rutaflow_inicio</field>
     </record>
 
-    <menuitem id="menu_rutaflow" name="Rutaflow" sequence="1"/>
+    <menuitem id="menu_rutaflow" name="Rutaflow" sequence="1" groups="group_admin,group_repartidor"/>
     <menuitem id="menu_inicio" name="Inicio" parent="menu_rutaflow" action="inicio_action" sequence="1"/>
-    <menuitem id="menu_productos" name="Productos" parent="menu_rutaflow" action="producto_action"/>
+    <menuitem id="menu_productos" name="Productos" parent="menu_rutaflow" action="producto_action" groups="group_admin"/>
 </odoo>

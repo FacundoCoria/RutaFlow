@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="rutaflow_zonas.Mapa">
+        <div class="o_action h-100 d-flex flex-column">
+            <div class="p-2 d-flex gap-3 align-items-center">
+                <strong t-esc="zonas.map((z) => z.nombre).join(', ') || 'Volvé a Rutas y tocá Ver mapa'"/>
+                <a t-if="zonas.length" t-att-href="url" target="_blank" class="btn btn-primary">Abrir en Google Maps</a>
+            </div>
+            <div t-if="faltan.length" class="alert alert-warning m-2">
+                Sin ubicar (revisá la dirección o volvé a abrir el mapa): <t t-esc="faltan.join(', ')"/>
+            </div>
+            <div t-ref="mapa" class="flex-grow-1" style="min-height: 400px;"/>
+        </div>
+    </t>
+</templates>
